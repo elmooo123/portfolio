@@ -1,0 +1,54 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}ELMO.DEV — About{% endblock %}
+{% block content %}
+
+<section id="about">
+  <div class="section-header reveal">
+    <p class="section-label">// ABOUT.EXE</p>
+    <h2 class="section-title">ABOUT <span class="accent">ME</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="reveal">
+        <strong>{{ bio }}</strong>
+      </p>
+      <p class="reveal">{{ goal }}</p>
+
+      <div class="edu-card reveal">
+        <div class="edu-school">{{ school }}</div>
+        <div class="edu-degree">{{ degree }}</div>
+        <div class="edu-year">📅 {{ year }}</div>
+      </div>
+
+      <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.75rem;" class="reveal">
+        <a href="mailto:elmotendencia474@gmail.com" class="btn-primary" style="font-size:0.7rem; padding:10px 20px;">EMAIL_ME</a>
+        <a href="https://www.facebook.com/elmo.tendencia.3" target="_blank" class="btn-secondary" style="font-size:0.7rem; padding:9px 20px;">FACEBOOK</a>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <div class="section-header" style="margin-bottom:2rem;">
+        <p class="section-label">// SKILL_MATRIX</p>
+        <h3 class="section-title" style="font-size:1.5rem;">SKILL <span class="accent">SET</span></h3>
+      </div>
+
+      <div class="skills-grid">
+        {% for skill in skills %}
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.icon }} {{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" style="width:0%" data-width="{{ skill.level }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

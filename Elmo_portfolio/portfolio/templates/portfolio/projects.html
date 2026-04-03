@@ -1,0 +1,36 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}ELMO.DEV — Projects{% endblock %}
+{% block content %}
+
+<section id="projects">
+  <div class="section-header reveal">
+    <p class="section-label">// PROJECTS.DIR</p>
+    <h2 class="section-title">MY <span class="accent">PROJECTS</span></h2>
+    <div class="section-line"></div>
+    <p style="color:var(--text-muted); margin-top:1rem; font-family:'Share Tech Mono',monospace; font-size:0.8rem; letter-spacing:0.05em;">
+      {{ projects|length }} ITEMS FOUND IN DIRECTORY &mdash; LISTING ALL...
+    </p>
+  </div>
+
+  <div class="projects-grid">
+    {% for project in projects %}
+    <div class="project-card reveal" style="--card-color: {{ project.color }};">
+      <div class="project-cat" style="color:{{ project.color }}; border-color:{{ project.color }};">
+        {{ project.category }}
+      </div>
+      <span class="project-icon">{{ project.icon }}</span>
+      <h3 class="project-title">{{ project.title }}</h3>
+      <p class="project-subtitle">// {{ project.subtitle }}</p>
+      <p class="project-desc">{{ project.description }}</p>
+      <div class="project-tags">
+        {% for tag in project.tags %}
+        <span class="tag" style="color:{{ project.color }}; background:{{ project.color }}11; border-color:{{ project.color }}33;">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      <a href="{{ project.github }}" class="project-link" style="color:{{ project.color }};">VIEW_SOURCE</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

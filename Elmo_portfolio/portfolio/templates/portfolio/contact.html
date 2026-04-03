@@ -1,0 +1,79 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}ELMO.DEV — Contact{% endblock %}
+{% block content %}
+
+<section id="contact">
+  <div class="section-header reveal">
+    <p class="section-label">// CONTACT.SH</p>
+    <h2 class="section-title">GET IN <span class="accent">TOUCH</span></h2>
+    <div class="section-line"></div>
+    <p style="color:var(--text-muted); margin-top:1rem; font-size:1rem; font-weight:300; max-width:500px;">
+      Ready to collaborate or just want to say hi? Drop a message.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <div class="contact-item-label">EMAIL_ADDRESS</div>
+          <div class="contact-item-value">
+            <a href="mailto:{{ email }}">{{ email }}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">👤</div>
+        <div>
+          <div class="contact-item-label">FACEBOOK</div>
+          <div class="contact-item-value">
+            <a href="{{ facebook }}" target="_blank">Elmo Tendencia</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">🎓</div>
+        <div>
+          <div class="contact-item-label">UNIVERSITY</div>
+          <div class="contact-item-value">Negros Oriental State University</div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">STATUS</div>
+          <div class="contact-item-value" style="color:var(--green);">● AVAILABLE FOR HIRE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="contact-form" id="contact-form">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">YOUR_NAME</label>
+          <input type="text" class="form-input" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">EMAIL_ADDRESS</label>
+          <input type="email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SUBJECT</label>
+          <input type="text" class="form-input" placeholder="Project Inquiry" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">MESSAGE</label>
+          <textarea class="form-textarea" placeholder="Hello Elmo, I'd like to..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start; border:none; cursor:pointer;">SEND_MESSAGE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

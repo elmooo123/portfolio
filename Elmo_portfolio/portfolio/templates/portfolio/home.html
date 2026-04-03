@@ -1,0 +1,110 @@
+
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}ELMO.DEV — Home{% endblock %}
+{% block content %}
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">SYSTEM ONLINE // STATUS: AVAILABLE</div>
+
+    <p class="hero-greeting">&gt; HELLO, WORLD!</p>
+
+    <h1 class="hero-name glitch" data-text="ELMO TENDENCIA">
+      ELMO
+      <span class="highlight">TENDENCIA</span>
+    </h1>
+
+    <p class="hero-role typewriter" id="role-typewriter"></p>
+
+    <p class="hero-tagline">
+      "{{ tagline }}"
+    </p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">EMAIL</span>
+        <span class="hero-meta-value">
+          <a href="mailto:elmotendencia474@gmail.com">elmotendencia474@gmail.com</a>
+        </span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">UNIVERSITY</span>
+        <span class="hero-meta-value">NORSU — BSIT</span>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="/projects/" class="btn-primary">VIEW_PROJECTS</a>
+      <a href="/contact/" class="btn-secondary">CONTACT_ME</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-corner tl"></div>
+      <div class="hero-card-corner tr"></div>
+      <div class="hero-card-corner bl"></div>
+      <div class="hero-card-corner br"></div>
+      <div class="hero-card-inner">
+        <div class="hero-avatar-placeholder">
+          <div class="avatar-ring">
+            <span>
+              <img src="{% static 'images/profile.jpg' %}" alt="Elmo Tendencia" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;">
+            </span>
+          </div>
+
+          <div style="text-align:center; margin: 1rem 0;">
+            <div style="font-family:'Orbitron',monospace; font-size:1rem; font-weight:900; color:var(--text-primary); letter-spacing:0.1em;">ELMO TENDENCIA</div>
+            <div style="font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--cyan); letter-spacing:0.15em; margin-top:4px;">IT STUDENT & DESIGNER</div>
+          </div>
+
+          <div class="hero-card-stats">
+            <div class="stat-box">
+              <div class="stat-value">3+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">2+</div>
+              <div class="stat-label">Years</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">5+</div>
+              <div class="stat-label">Tech Stack</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">∞</div>
+              <div class="stat-label">Creativity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="services-strip">
+  <div class="service-card">
+    <div class="service-icon">🎨</div>
+    <div class="service-info">
+      <h3>Graphic Designer</h3>
+      <p>Photoshop / Illustrator / InDesign</p>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-icon">🌐</div>
+    <div class="service-info">
+      <h3>Web Developer</h3>
+      <p>PHP / HTML / CSS / MySQL</p>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-icon">💻</div>
+    <div class="service-info">
+      <h3>Programmer</h3>
+      <p>C++ / PHP / Basic Networking</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
